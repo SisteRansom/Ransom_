@@ -1,0 +1,2 @@
+C:\TestRansom\RansomMini\x64\Debug\RansomMini.sys
+C:\TestRansom - Copia\RansomMini\x64\Debug\RansomMini.sys

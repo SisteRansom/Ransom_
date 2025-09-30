@@ -1,0 +1,62 @@
+;
+; RansomMini.inf
+;
+
+[Version]
+Signature   = "$WINDOWS NT$"
+Class       = System ; TODO: specify appropriate Class
+ClassGuid   = {4d36e97d-e325-11ce-bfc1-08002be10318} ; TODO: specify appropriate ClassGuid
+Provider    = %ManufacturerName%
+CatalogFile = RansomMini.cat
+DriverVer   = ; TODO: set DriverVer in stampinf property pages
+PnpLockdown = 1
+
+[DestinationDirs]
+DefaultDestDir = 13
+
+[SourceDisksNames]
+1 = %DiskName%,,,""
+
+[SourceDisksFiles]
+RansomMini.sys = 1,,
+
+;*****************************************
+; Install Section
+;*****************************************
+
+[Manufacturer]
+%ManufacturerName% = Standard,NT$ARCH$.10.0...16299 ; %13% support introduced in build 16299
+
+[Standard.NT$ARCH$.10.0...16299]
+%RansomMini.DeviceDesc% = RansomMini_Device, Root\RansomMini ; TODO: edit hw-id
+
+[RansomMini_Device.NT]
+CopyFiles = File_Copy
+
+[File_Copy]
+RansomMini.sys
+
+;-------------- Service installation
+[RansomMini_Device.NT.Services]
+AddService = RansomMini,%SPSVCINST_ASSOCSERVICE%, RansomMini_Service_Inst
+
+; -------------- RansomMini driver install sections
+[RansomMini_Service_Inst]
+DisplayName    = %RansomMini.SVCDESC%
+ServiceType    = 1               ; SERVICE_KERNEL_DRIVER
+StartType      = 3               ; SERVICE_DEMAND_START
+ErrorControl   = 1               ; SERVICE_ERROR_NORMAL
+ServiceBinary  = %13%\RansomMini.sys
+
+[RansomMini_Device.NT.Wdf]
+KmdfService = RansomMini, RansomMini_wdfsect
+
+[RansomMini_wdfsect]
+KmdfLibraryVersion = $KMDFVERSION$
+
+[Strings]
+SPSVCINST_ASSOCSERVICE = 0x00000002
+ManufacturerName = "<Your manufacturer name>" ;TODO: Replace with your manufacturer name
+DiskName = "RansomMini Installation Disk"
+RansomMini.DeviceDesc = "RansomMini Device"
+RansomMini.SVCDESC = "RansomMini Service"

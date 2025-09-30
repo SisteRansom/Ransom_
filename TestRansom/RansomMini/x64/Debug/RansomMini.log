@@ -1,0 +1,23 @@
+﻿  Building 'RansomMini' with toolset 'WindowsKernelModeDriver10.0' and the 'Universal' target platform.
+  Stamping x64\Debug\RansomMini.inf
+  Stamping [Version] section with DriverVer=09/30/2025,18.12.48.591
+  ransommini.c
+  RansomMini.vcxproj -> C:\TestRansom\RansomMini\x64\Debug\RansomMini.sys
+  Done Adding Additional Store
+  Successfully signed: C:\TestRansom\RansomMini\x64\Debug\RansomMini.sys
+  
+  Driver is 'Universal'.
+  .........................
+  Signability test complete.
+  
+  Errors:
+  None
+  
+  Warnings:
+  None
+  
+  Catalog generation complete.
+  C:\TestRansom\RansomMini\x64\Debug\RansomMini\ransommini.cat
+  Done Adding Additional Store
+  Successfully signed: C:\TestRansom\RansomMini\x64\Debug\RansomMini\ransommini.cat
+  
